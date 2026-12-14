@@ -1,0 +1,100 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://addons/dreamers_shaders/vfx/impact/land_ring/land_ring.gdshader" id="1_r"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_1"]
+frequency = 0.012
+fractal_octaves = 4
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_2"]
+width = 256
+height = 256
+seamless = true
+noise = SubResource("FastNoiseLite_1")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3"]
+render_priority = 0
+shader = ExtResource("1_r")
+shader_parameter/ring_color = Color(1, 0.98, 0.95, 1)
+shader_parameter/contact_color = Color(0.18, 0.14, 0.3, 1)
+shader_parameter/ring_strength = 0.7
+shader_parameter/contact_strength = 0.4
+shader_parameter/ring_radius = 0.78
+shader_parameter/streaks = 0.6
+shader_parameter/sky_react = 0.6
+shader_parameter/noise_tex = SubResource("NoiseTexture2D_2")
+
+[sub_resource type="Environment" id="Environment_4"]
+background_mode = 1
+background_color = Color(0.118, 0.118, 0.18, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.729, 0.761, 0.871, 1)
+ambient_light_energy = 0.5
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5"]
+albedo_color = Color(0.27, 0.28, 0.4, 1)
+roughness = 0.9
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_6"]
+size = Vector2(10, 10)
+material = SubResource("StandardMaterial3D_5")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_7"]
+size = Vector2(3, 3)
+subdivide_width = 1
+subdivide_depth = 1
+
+[sub_resource type="Animation" id="Animation_8"]
+resource_name = "play"
+length = 1.4
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Preview:instance_shader_parameters/progress")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 1.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 1.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_9"]
+_data = {
+&"play": SubResource("Animation_8")
+}
+
+[node name="LandRingDemo" type="Node3D"]
+
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_4")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.822192, 0.56921, 0, -0.56921, 0.822192, 0, 1.8, 2.6)
+current = true
+fov = 50
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.819152, 0.439385, -0.368688, 0, 0.642788, 0.766044, 0.573576, -0.627507, 0.526541, 0, 0, 0)
+light_energy = 1.2
+shadow_enabled = false
+
+[node name="Floor" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.01, 0)
+mesh = SubResource("PlaneMesh_6")
+
+[node name="Preview" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("PlaneMesh_7")
+material_override = SubResource("ShaderMaterial_3")
+cast_shadow = 0
+instance_shader_parameters/progress = 0.45
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries/ = SubResource("AnimationLibrary_9")
+autoplay = &"play"

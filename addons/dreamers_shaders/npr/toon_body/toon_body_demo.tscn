@@ -1,0 +1,106 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://addons/dreamers_shaders/npr/toon_body/toon_body.gdshader" id="1_r"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_1"]
+frequency = 0.012
+fractal_octaves = 4
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_2"]
+width = 256
+height = 256
+seamless = true
+noise = SubResource("FastNoiseLite_1")
+as_normal_map = true
+bump_strength = 6
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3"]
+render_priority = 0
+shader = ExtResource("1_r")
+shader_parameter/base_color = Color(0.6627451, 0.69803923, 0.60784316, 1)
+shader_parameter/alpha_from_albedo = true
+shader_parameter/normal_strength = 0.0
+shader_parameter/light_tint_strength = 0.5
+shader_parameter/terminator_position = 0.8400000399
+shader_parameter/terminator_hardness = 0.5050000239875
+shader_parameter/terminator_gradient_enabled = true
+shader_parameter/terminator_start_color = Color(0.32156864, 0.5921569, 0.8039216, 1)
+shader_parameter/terminator_end_color = Color(0.6819958, 0.80773294, 0.7382857, 1)
+shader_parameter/terminator_width = 0.0990000047025
+shader_parameter/sss_color = Color(0.745, 0.509, 0.509, 1)
+shader_parameter/shadow_color = Color(0.546, 0.597, 0.768, 1)
+shader_parameter/shadow_transition = 0.3
+shader_parameter/metal_matcap_color = Color(0.5, 0.5, 0.5, 1)
+shader_parameter/metal_matcap_boost = 2.0
+shader_parameter/specular_color = Color(1, 1, 1, 1)
+shader_parameter/specular_intensity = 0.0
+shader_parameter/specular_size = 0.25
+shader_parameter/emission_color = Color(1, 1, 1, 1)
+shader_parameter/emission_strength = 0.0
+shader_parameter/rim_enabled = false
+shader_parameter/rim_color = Color(1, 1, 1, 1)
+shader_parameter/rim_strength = 0.6
+shader_parameter/rim_power = 3.0
+shader_parameter/alpha_scissor = 0.5
+shader_parameter/normal_tex = SubResource("NoiseTexture2D_2")
+
+[sub_resource type="Environment" id="Environment_4"]
+background_mode = 1
+background_color = Color(0.118, 0.118, 0.18, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.729, 0.761, 0.871, 1)
+ambient_light_energy = 0.5
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_5"]
+radius = 0.45
+height = 1.6
+
+[sub_resource type="Animation" id="Animation_6"]
+resource_name = "play"
+length = 12
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Preview:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 12),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 6.283185, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_7"]
+_data = {
+&"play": SubResource("Animation_6")
+}
+
+[node name="ToonBodyDemo" type="Node3D"]
+
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_4")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.991228, 0.132164, 0, -0.132164, 0.991228, 0, 0.4, 3)
+current = true
+fov = 50
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.819152, 0.439385, -0.368688, 0, 0.642788, 0.766044, 0.573576, -0.627507, 0.526541, 0, 0, 0)
+light_energy = 1.2
+shadow_enabled = false
+
+[node name="Preview" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("CapsuleMesh_5")
+material_override = SubResource("ShaderMaterial_3")
+cast_shadow = 0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries/ = SubResource("AnimationLibrary_7")
+autoplay = &"play"

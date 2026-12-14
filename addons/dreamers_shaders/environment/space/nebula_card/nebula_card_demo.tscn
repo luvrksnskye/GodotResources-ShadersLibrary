@@ -1,0 +1,52 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://addons/dreamers_shaders/environment/space/nebula_card/nebula_card.gdshader" id="1_r"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_1"]
+frequency = 0.012
+fractal_octaves = 4
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_2"]
+width = 256
+height = 256
+seamless = true
+noise = SubResource("FastNoiseLite_1")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3"]
+render_priority = 0
+shader = ExtResource("1_r")
+shader_parameter/card = SubResource("NoiseTexture2D_2")
+
+[sub_resource type="Environment" id="Environment_4"]
+background_mode = 1
+background_color = Color(0.035, 0.03, 0.07, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.729, 0.761, 0.871, 1)
+ambient_light_energy = 0.5
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="QuadMesh" id="QuadMesh_5"]
+size = Vector2(2.6, 2.6)
+
+[node name="NebulaCardDemo" type="Node3D"]
+
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_4")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.991228, 0.132164, 0, -0.132164, 0.991228, 0, 0.4, 3)
+current = true
+fov = 50
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.819152, 0.439385, -0.368688, 0, 0.642788, 0.766044, 0.573576, -0.627507, 0.526541, 0, 0, 0)
+light_energy = 1.2
+shadow_enabled = false
+
+[node name="Preview" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("QuadMesh_5")
+material_override = SubResource("ShaderMaterial_3")
+cast_shadow = 0

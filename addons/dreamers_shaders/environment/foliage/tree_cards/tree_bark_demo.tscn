@@ -1,0 +1,64 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://addons/dreamers_shaders/environment/foliage/tree_cards/tree_bark.gdshader" id="1_r"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1"]
+render_priority = 0
+shader = ExtResource("1_r")
+shader_parameter/bark_tint = Color(1, 0.96, 0.97, 1)
+shader_parameter/bark_brightness = 1.0
+shader_parameter/bark_contrast = 1.0
+shader_parameter/crown_dark = 0.25
+shader_parameter/crown_start = 9.0
+shader_parameter/crown_fade = 8.0
+shader_parameter/hue_variation = 0.05
+shader_parameter/value_variation = 0.12
+shader_parameter/terminator_position = 0.45
+shader_parameter/terminator_softness = 0.28
+shader_parameter/shade_color = Color(0.62, 0.48, 0.66, 1)
+shader_parameter/shade_lift = 0.2
+shader_parameter/sky_response = 0.8
+shader_parameter/sky_ambient = 0.25
+shader_parameter/night_darken = 0.35
+shader_parameter/golden_warmth = 0.3
+shader_parameter/rim = 0.25
+
+[sub_resource type="Environment" id="Environment_2"]
+background_mode = 1
+background_color = Color(0.118, 0.118, 0.18, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.729, 0.761, 0.871, 1)
+ambient_light_energy = 0.5
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_3"]
+top_radius = 0.3
+bottom_radius = 0.45
+height = 2.4
+radial_segments = 48
+rings = 12
+cap_top = true
+cap_bottom = true
+
+[node name="TreeBarkDemo" type="Node3D"]
+
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_2")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.998274, 0.058722, 0, -0.058722, 0.998274, 0, 0.2, 3.4)
+current = true
+fov = 50
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.819152, 0.439385, -0.368688, 0, 0.642788, 0.766044, 0.573576, -0.627507, 0.526541, 0, 0, 0)
+light_energy = 1.2
+shadow_enabled = false
+
+[node name="Preview" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("CylinderMesh_3")
+material_override = SubResource("ShaderMaterial_1")
+cast_shadow = 0

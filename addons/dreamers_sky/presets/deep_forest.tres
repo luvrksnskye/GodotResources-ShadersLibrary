@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="SkyPreset" format=3]
+
+[ext_resource type="Script" path="res://addons/dreamers_sky/resources/sky_preset.gd" id="1_1"]
+
+[resource]
+script = ExtResource("1_1")
+dawn_duration = 7200.0
+noon_duration = 3600.0
+dusk_duration = 7200.0
+deep_night_duration = 3600.0
+sky_top_dawn = Color(0.9019608, 0.54901963, 0.6039216, 1)
+sun_color_dawn = Color(1, 0.88, 0.75, 1)
+sky_top_noon = Color(0.58, 0.72, 0.9, 1)
+sky_horizon_noon = Color(0.98, 0.85, 0.88, 1)
+sun_color_noon = Color(1, 0.95, 0.88, 1)
+sky_top_dusk = Color(0.62, 0.35, 0.65, 1)
+sky_horizon_dusk = Color(1, 0.62, 0.58, 1)
+sun_color_dusk = Color(1, 0.68, 0.55, 1)
+sky_top_night = Color(0.06, 0.14, 0.42, 1)
+sky_horizon_night = Color(0.26, 0.52, 0.95, 1)
+sun_color_night = Color(0.6, 0.78, 1, 1)
+sky_top_deep_night = Color(0.03, 0.08, 0.3, 1)
+sky_horizon_deep_night = Color(0.16, 0.38, 0.85, 1)
+sun_color_deep_night = Color(0.5, 0.7, 1, 1)
+desaturate = 0.25
+horizon_bias = 0.6
+ambient_energy_night = 0.55

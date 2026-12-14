@@ -1,0 +1,91 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://addons/dreamers_shaders/environment/space/space_sky/space_sky.gdshader" id="1_r"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1"]
+render_priority = 0
+shader = ExtResource("1_r")
+shader_parameter/grade_top = 4.55
+shader_parameter/grade_span = 31.68
+shader_parameter/px_per_rad = 1832.64
+shader_parameter/sun_glow_tint = Vector3(0.0356, 0.0802, 0.4342)
+shader_parameter/sun_glow = 0.28
+shader_parameter/sun_falloff = 1.43
+shader_parameter/cloth_amount = 0.42
+shader_parameter/cloth_tint = Vector3(0.0123, 0.0497, 0.3005)
+shader_parameter/cloth_glow = 0.35
+shader_parameter/galaxy_normal = Vector3(0.17514, -0.97644, -0.12608)
+shader_parameter/galaxy_axis = Vector3(-0.87213, -0.09444, -0.48008)
+shader_parameter/galaxy_amount = 1.0
+shader_parameter/galaxy_tint = Vector3(0.1022, 0.1714, 0.6445)
+shader_parameter/galaxy_core_tint = Vector3(0.1946, 0.1329, 0.5647)
+shader_parameter/dust_amount = 0.55
+shader_parameter/star_amount = 1.0
+shader_parameter/star_tint = Vector3(0.7379, 0.807, 1)
+shader_parameter/star_lilac_tint = Vector3(0.7913, 0.5776, 0.8714)
+shader_parameter/star_bright_tint = Vector3(0.807, 0.855, 1)
+shader_parameter/glint_tint = Vector3(0.855, 0.8879, 1)
+shader_parameter/glint_amount = 0.7
+shader_parameter/speck_pink = Vector3(0.8714, 0.4793, 0.7454)
+shader_parameter/speck_blue = Vector3(0.5029, 0.6445, 1)
+shader_parameter/speck_amount = 1.0
+shader_parameter/meteor_amount = 1.0
+shader_parameter/meteor_tint = Vector3(0.6795, 0.6584, 1)
+shader_parameter/orbit_turn = Basis(1, 0, 0, 0, 1, 0, 0, 0, 1)
+shader_parameter/ground_turn = Basis(1, 0, 0, 0, 1, 0, 0, 0, 1)
+shader_parameter/planet_center = Vector3(-12892, -67636.5, -16273.8)
+shader_parameter/planet_radius = 60000.0
+shader_parameter/pattern_scale = 14.1
+shader_parameter/light_curvature = 1.7
+shader_parameter/terminator_drop = 0.21
+shader_parameter/ocean_dark = Vector3(0.0056, 0.016, 0.0908)
+shader_parameter/ocean_lit = Vector3(0.016, 0.0513, 0.2705)
+shader_parameter/land_dark = Vector3(0.016, 0.0296, 0.1441)
+shader_parameter/land_lit = Vector3(0.0612, 0.0976, 0.2747)
+shader_parameter/cloud_shade = Vector3(0.2122, 0.2918, 0.5776)
+shader_parameter/cloud_lit = Vector3(0.937, 1.002, 1.15)
+shader_parameter/night_tint = Vector3(0.0018, 0.004, 0.016)
+shader_parameter/night_cloud = Vector3(0.004, 0.0103, 0.0545)
+shader_parameter/city_tint = Vector3(1.16, 1.185, 1.8)
+shader_parameter/city_glow = Vector3(0.0824, 0.0715, 0.3)
+shader_parameter/twilight_tint = Vector3(0.036, 0.0256, 0.1444)
+shader_parameter/atm_lit = Vector3(0.5952, 0.847, 1.5)
+shader_parameter/atm_dark = Vector3(0.028, 0.0298, 0.235)
+shader_parameter/haze_tint = Vector3(0.2747, 0.4452, 1)
+shader_parameter/land_amount = 0.75
+shader_parameter/cloud_cover = 0.5
+shader_parameter/cloud_speed = 0.0004
+shader_parameter/city_amount = 1.0
+shader_parameter/atmosphere = 0.95
+shader_parameter/haze_height = 541.0
+shader_parameter/haze_wide = 2914.0
+shader_parameter/moon_size = 0.026
+shader_parameter/moon_lit = Vector3(0.4621, 0.5395, 0.7084)
+shader_parameter/moon_dark = Vector3(0.0103, 0.0152, 0.0545)
+shader_parameter/moon_amount = 1.0
+
+[sub_resource type="Sky" id="Sky_2"]
+sky_material = SubResource("ShaderMaterial_1")
+
+[sub_resource type="Environment" id="Environment_3"]
+background_mode = 2
+sky = SubResource("Sky_2")
+ambient_light_source = 3
+tonemap_mode = 2
+glow_enabled = true
+
+[node name="SpaceSkyDemo" type="Node3D"]
+
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_3")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(0.957826, -0.027398, -0.286039, 0, 0.995444, -0.095346, 0.287348, 0.091325, 0.953463, 0, 0, 0)
+current = true
+fov = 70
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.819152, 0.439385, -0.368688, 0, 0.642788, 0.766044, 0.573576, -0.627507, 0.526541, 0, 0, 0)
+light_energy = 1.2
+shadow_enabled = false

@@ -1,0 +1,69 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://addons/dreamers_shaders/environment/foliage/leaf_drift/leaf_drift.gdshader" id="1_r"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1"]
+render_priority = 0
+shader = ExtResource("1_r")
+shader_parameter/spawn_extents = Vector3(4, 0.5, 2)
+shader_parameter/spawn_offset = Vector3(0, 4, 0)
+shader_parameter/wind_direction = Vector3(1, -0.12, 0.4)
+shader_parameter/wind_strength = 0.8
+shader_parameter/fall_speed = 0.6
+shader_parameter/air_drag = 2.2
+shader_parameter/sway_frequency = 1.6
+shader_parameter/sway_amplitude = 1.1
+shader_parameter/turbulence_scale = 0.35
+shader_parameter/turbulence_strength = 0.9
+shader_parameter/tumble_speed_min = 1.5
+shader_parameter/tumble_speed_max = 5.0
+shader_parameter/size_min = 0.28
+shader_parameter/size_max = 0.035
+shader_parameter/fade_in = 0.12
+shader_parameter/fade_out = 0.35
+
+[sub_resource type="Environment" id="Environment_2"]
+background_mode = 1
+background_color = Color(0.118, 0.118, 0.18, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.729, 0.761, 0.871, 1)
+ambient_light_energy = 0.5
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+billboard_mode = 0
+albedo_color = Color(0.95, 0.55, 0.35, 1)
+cull_mode = 2
+
+[sub_resource type="QuadMesh" id="QuadMesh_4"]
+size = Vector2(0.14, 0.14)
+material = SubResource("StandardMaterial3D_3")
+
+[node name="LeafDriftDemo" type="Node3D"]
+
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_2")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 6)
+current = true
+fov = 50
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.819152, 0.439385, -0.368688, 0, 0.642788, 0.766044, 0.573576, -0.627507, 0.526541, 0, 0, 0)
+light_energy = 1.2
+shadow_enabled = false
+
+[node name="Preview" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+amount = 160
+lifetime = 6
+preprocess = 4
+visibility_aabb = AABB(-20, -20, -20, 40, 40, 40)
+process_material = SubResource("ShaderMaterial_1")
+draw_pass_1 = SubResource("QuadMesh_4")

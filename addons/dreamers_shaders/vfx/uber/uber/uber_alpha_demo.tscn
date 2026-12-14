@@ -1,0 +1,129 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://addons/dreamers_shaders/vfx/uber/uber/uber_alpha.gdshader" id="1_r"]
+
+[sub_resource type="Gradient" id="Gradient_1"]
+offsets = PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0.188, 0.031, 0.286, 1, 0.592, 0.169, 0.537, 1, 0.957, 0.373, 0.749, 1, 1, 0.678, 0.878, 1, 1, 0.957, 0.976, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_2"]
+gradient = SubResource("Gradient_1")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_3"]
+frequency = 0.012
+fractal_octaves = 4
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_4"]
+width = 256
+height = 256
+seamless = true
+noise = SubResource("FastNoiseLite_3")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5"]
+render_priority = 0
+shader = ExtResource("1_r")
+shader_parameter/sky_react = 0.45
+shader_parameter/billboard = 1
+shader_parameter/swap_uv = false
+shader_parameter/flipbook = Vector2i(4, 4)
+shader_parameter/base_channel = 3
+shader_parameter/base_tiling = Vector2(1, 1)
+shader_parameter/base_scroll = Vector2(0, 0)
+shader_parameter/base_offset = Vector2(0, 0)
+shader_parameter/base_scroll_over_life = Vector2(0, 0)
+shader_parameter/polar = false
+shader_parameter/contrast = 0.8
+shader_parameter/use_base_color = false
+shader_parameter/black_point = 0.0
+shader_parameter/edge_fade = -1.0
+shader_parameter/vertical_fade = Vector2(0, 0)
+shader_parameter/ramp_shift = -0.25
+shader_parameter/tint = Color(1, 1, 1, 1)
+shader_parameter/emission = 1.0
+shader_parameter/alpha = 1.4
+shader_parameter/alpha_contrast = 1.0
+shader_parameter/dissolve_channel = 0
+shader_parameter/dissolve_tiling = Vector2(1.5, 1.5)
+shader_parameter/dissolve_scroll = Vector2(0, 0)
+shader_parameter/dissolve = 0.0
+shader_parameter/dissolve_over_life = 1.0
+shader_parameter/dissolve_life_start = 0.0
+shader_parameter/dissolve_hardness = 6.0
+shader_parameter/edge_width = 0.1
+shader_parameter/edge_color = Color(0.55, 0.3, 1, 1)
+shader_parameter/distort_tiling = Vector2(1, 1)
+shader_parameter/distort_scroll = Vector2(0, 0)
+shader_parameter/distort = 0.0
+shader_parameter/reveal_axis = 0
+shader_parameter/reveal_flip = false
+shader_parameter/reveal_end = 0.4
+shader_parameter/erase_start = 0.35
+shader_parameter/reveal_softness = 0.12
+shader_parameter/soft_distance = 0.3
+shader_parameter/fresnel_power = 0.0
+shader_parameter/fresnel_invert = false
+shader_parameter/ramp_tex = SubResource("GradientTexture1D_2")
+shader_parameter/mask_tex = SubResource("NoiseTexture2D_4")
+shader_parameter/dissolve_tex = SubResource("NoiseTexture2D_4")
+shader_parameter/distort_tex = SubResource("NoiseTexture2D_4")
+
+[sub_resource type="Environment" id="Environment_6"]
+background_mode = 1
+background_color = Color(0.118, 0.118, 0.18, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.729, 0.761, 0.871, 1)
+ambient_light_energy = 0.5
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="QuadMesh" id="QuadMesh_7"]
+size = Vector2(2, 2)
+
+[sub_resource type="Animation" id="Animation_8"]
+resource_name = "play"
+length = 1.5
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Preview:instance_shader_parameters/progress")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.2, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 1.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_9"]
+_data = {
+&"play": SubResource("Animation_8")
+}
+
+[node name="UberAlphaDemo" type="Node3D"]
+
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_6")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.991228, 0.132164, 0, -0.132164, 0.991228, 0, 0.4, 3)
+current = true
+fov = 50
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.819152, 0.439385, -0.368688, 0, 0.642788, 0.766044, 0.573576, -0.627507, 0.526541, 0, 0, 0)
+light_energy = 1.2
+shadow_enabled = false
+
+[node name="Preview" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("QuadMesh_7")
+material_override = SubResource("ShaderMaterial_5")
+cast_shadow = 0
+instance_shader_parameters/progress = 0.45
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries/ = SubResource("AnimationLibrary_9")
+autoplay = &"play"

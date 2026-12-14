@@ -1,0 +1,93 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://addons/dreamers_shaders/creatures/fish_school/fish_school.gdshader" id="1_r"]
+[ext_resource type="Script" path="res://addons/dreamers_shaders/creatures/fish_school/fish_school_path.gd" id="2_r"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1"]
+render_priority = 0
+shader = ExtResource("1_r")
+shader_parameter/path_length = 106.30534
+shader_parameter/loop_mode = 0
+shader_parameter/flow_speed = 0.02
+shader_parameter/speed_variation = 0.35
+shader_parameter/path_coverage = 1.0
+shader_parameter/school_radius = 1.2
+shader_parameter/school_radius_vertical = 0.5
+shader_parameter/volume_shimmer = 1.475
+shader_parameter/volume_shimmer_speed = 0.6
+shader_parameter/swim_sway_amplitude = 0.18
+shader_parameter/swim_sway_frequency = 3.0
+shader_parameter/swim_yaw_amplitude = 0.35
+shader_parameter/bank_strength = 0.6
+shader_parameter/model_forward = Vector3(0, -1, 0)
+shader_parameter/model_up = Vector3(0, 0, 1)
+shader_parameter/fish_scale = 1.0
+shader_parameter/fish_scale_variation = 0.3
+shader_parameter/tint_a = Color(15.731028, 15.731028, 15.731028, 1)
+shader_parameter/tint_b = Color(0.8916235, 0.6043063, 0.59746873, 1)
+shader_parameter/dust_interval = 6.345
+shader_parameter/dust_spawn_chance = 1.0
+shader_parameter/dust_inherit_velocity = 0.4
+shader_parameter/dust_color = Color(3.6290448, 3.2072477, 3.3759663, 1)
+
+[sub_resource type="Environment" id="Environment_2"]
+background_mode = 1
+background_color = Color(0.118, 0.118, 0.18, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.729, 0.761, 0.871, 1)
+ambient_light_energy = 0.5
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3"]
+transparency = 0
+shading_mode = 1
+vertex_color_use_as_albedo = true
+billboard_mode = 0
+albedo_color = Color(1, 1, 1, 1)
+
+[sub_resource type="PrismMesh" id="PrismMesh_4"]
+size = Vector3(0.08, 0.26, 0.04)
+material = SubResource("StandardMaterial3D_3")
+
+[sub_resource type="Curve3D" id="Curve3D_5"]
+closed = false
+_data = {
+"points": PackedVector3Array(0, 0, -1.060866, 0, 0, 1.060866, 4, 0, 0, 0.750146, 0, -0.750146, -0.750146, 0, 0.750146, 2.828427, 0.6, 2.828427, 1.060866, 0, 0, -1.060866, 0, 0, 0, 0, 4, 0.750146, 0, 0.750146, -0.750146, 0, -0.750146, -2.828427, -0.6, 2.828427, 0, 0, 1.060866, 0, 0, -1.060866, -4, 0, 0, -0.750146, 0, 0.750146, 0.750146, 0, -0.750146, -2.828427, 0.6, -2.828427, -1.060866, 0, 0, 1.060866, 0, 0, 0, 0, -4, -0.750146, 0, -0.750146, 0.750146, 0, 0.750146, 2.828427, -0.6, -2.828427, 0, 0, -1.060866, 0, 0, 1.060866, 4, 0, 0),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 9
+
+[node name="FishSchoolDemo" type="Node3D"]
+
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_2")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.874157, 0.485643, 0, -0.485643, 0.874157, 0, 5, 9)
+current = true
+fov = 50
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.819152, 0.439385, -0.368688, 0, 0.642788, 0.766044, 0.573576, -0.627507, 0.526541, 0, 0, 0)
+light_energy = 1.2
+shadow_enabled = false
+
+[node name="Preview" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+amount = 400
+lifetime = 3600
+preprocess = 0
+visibility_aabb = AABB(-20, -20, -20, 40, 40, 40)
+process_material = SubResource("ShaderMaterial_1")
+draw_pass_1 = SubResource("PrismMesh_4")
+
+[node name="Path3D" type="Path3D" parent="."]
+curve = SubResource("Curve3D_5")
+
+[node name="School" type="Node3D" parent="." node_paths=PackedStringArray("path_node", "fish_particles")]
+script = ExtResource("2_r")
+path_node = NodePath("../Path3D")
+fish_particles = NodePath("../Preview")
+fish_amount = 400

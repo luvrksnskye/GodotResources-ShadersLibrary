@@ -1,0 +1,74 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://addons/dreamers_shaders/environment/water/paper_boat/paper_boat.gdshader" id="1_r"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1"]
+render_priority = 0
+shader = ExtResource("1_r")
+shader_parameter/paper_color = Color(0.9584283, 0.8476256, 0.84867, 1)
+shader_parameter/paper_roughness = 0.0
+shader_parameter/fiber_scale = 1.0
+shader_parameter/fiber_strength = 0.0
+shader_parameter/crease_gain = 0.0
+shader_parameter/crease_darken = 0.422000020045
+shader_parameter/toon_edge = 1.0
+shader_parameter/toon_softness = 0.5
+shader_parameter/toon_wrap = 1.0
+shader_parameter/shadow_tint = Color(0.65996844, 0.3205638, 0.36248258, 1)
+shader_parameter/sky_shadow_influence = 1.0
+shader_parameter/translucency_color = Color(0.8509804, 0.5647059, 0.67058825, 1)
+shader_parameter/translucency_strength = 0.51200002432
+shader_parameter/translucency_power = 3.2650001075875
+shader_parameter/glow_color = Color(0.91764706, 0.8235294, 0.84313726, 1)
+shader_parameter/glow_intensity = 0.78000003705
+shader_parameter/rim_power = 0.5
+shader_parameter/glow_pulse_speed = 1.6
+shader_parameter/glow_pulse_amount = 0.45
+shader_parameter/glow_pulse_phase = 0.0
+shader_parameter/night_glow_boost = 0.670000031825
+shader_parameter/inner_glow = 0.0
+shader_parameter/water_world_y = 0.0
+shader_parameter/waterline_color = Color(0.96862745, 0.81960785, 0.8117647, 1)
+shader_parameter/waterline_glow = 5.0970002421075
+shader_parameter/waterline_softness = 0.070000003325
+shader_parameter/wet_darken = 1.0
+shader_parameter/wet_depth = 0.310000014725
+shader_parameter/float_speed = 0.822000039045
+shader_parameter/float_phase = 0.27
+shader_parameter/bob_amplitude = 0.1550000073625
+shader_parameter/tilt_amplitude = 0.06
+shader_parameter/float_pivot_y = 0.0
+
+[sub_resource type="Environment" id="Environment_2"]
+background_mode = 1
+background_color = Color(0.118, 0.118, 0.18, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.729, 0.761, 0.871, 1)
+ambient_light_energy = 0.5
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="PrismMesh" id="PrismMesh_3"]
+size = Vector3(1.2, 0.5, 0.6)
+
+[node name="PaperBoatDemo" type="Node3D"]
+
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_2")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.991228, 0.132164, 0, -0.132164, 0.991228, 0, 0.4, 3)
+current = true
+fov = 50
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.819152, 0.439385, -0.368688, 0, 0.642788, 0.766044, 0.573576, -0.627507, 0.526541, 0, 0, 0)
+light_energy = 1.2
+shadow_enabled = false
+
+[node name="Preview" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.866025, 0, 0.5, 0, -1, 0, 0.5, 0, 0.866025, 0, 0.1, 0)
+mesh = SubResource("PrismMesh_3")
+material_override = SubResource("ShaderMaterial_1")
+cast_shadow = 0

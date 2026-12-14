@@ -1,0 +1,63 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/dreamers_shaders/vfx/surface/voxel_materialize/voxel_materialize.gd" id="1_r"]
+
+[sub_resource type="Environment" id="Environment_1"]
+background_mode = 1
+background_color = Color(0.118, 0.118, 0.18, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.729, 0.761, 0.871, 1)
+ambient_light_energy = 0.5
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2"]
+albedo_color = Color(0.961, 0.761, 0.906, 1)
+roughness = 0.45
+
+[sub_resource type="BoxMesh" id="BoxMesh_3"]
+material = SubResource("StandardMaterial3D_2")
+size = Vector3(1.2, 1.2, 1.2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4"]
+albedo_color = Color(0.796, 0.651, 0.969, 1)
+emission_enabled = true
+emission = Color(0.796, 0.651, 0.969, 1)
+emission_energy_multiplier = 1.2
+roughness = 0.3
+
+[sub_resource type="TorusMesh" id="TorusMesh_5"]
+material = SubResource("StandardMaterial3D_4")
+inner_radius = 0.9
+outer_radius = 1.0
+rings = 64
+ring_segments = 16
+
+[node name="VoxelMaterializeDemo" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_1")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.984808, 0.173648, 0, -0.173648, 0.984808, 0, 0.6, 3.4)
+current = true
+fov = 50
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.819152, 0.439385, -0.368688, 0, 0.642788, 0.766044, 0.573576, -0.627507, 0.526541, 0, 0, 0)
+light_energy = 1.2
+shadow_enabled = false
+
+[node name="VoxelMaterialize" type="Node3D" parent="."]
+script = ExtResource("1_r")
+progress = 0.6
+loop = true
+voxel_resolution = 24
+
+[node name="Box" type="MeshInstance3D" parent="VoxelMaterialize"]
+transform = Transform3D(0.819152, 0.196175, 0.538985, 0, 0.939693, -0.34202, -0.573576, 0.280166, 0.769751, 0, 0, 0)
+mesh = SubResource("BoxMesh_3")
+
+[node name="Ring" type="MeshInstance3D" parent="VoxelMaterialize"]
+transform = Transform3D(1, 0, 0, 0, 0.906308, -0.422618, 0, 0.422618, 0.906308, 0, 0, 0)
+mesh = SubResource("TorusMesh_5")

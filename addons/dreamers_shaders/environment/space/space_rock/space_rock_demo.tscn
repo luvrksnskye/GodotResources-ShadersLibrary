@@ -1,0 +1,71 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://addons/dreamers_shaders/environment/space/space_rock/space_rock.gdshader" id="1_r"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1"]
+render_priority = 0
+shader = ExtResource("1_r")
+shader_parameter/detail = 1.0
+shader_parameter/body_dark = 0.45
+shader_parameter/body_light = 0.625
+shader_parameter/lift = 0.15
+shader_parameter/wrap = 0.0
+shader_parameter/band_lo = 0.15
+shader_parameter/band_hi = 0.4
+shader_parameter/sun_gain = 0.592
+shader_parameter/rim_gain = 2.0
+shader_parameter/rim_power = 2.6
+shader_parameter/hemi_axis = Vector3(0, -1, 0)
+shader_parameter/sky_ambient = 0.25
+shader_parameter/planet_ambient = 0.55
+shader_parameter/accent_gain = 0.185
+shader_parameter/gain = 1.0
+shader_parameter/fade_start = 2500.0
+shader_parameter/fade_end = 9000.0
+shader_parameter/tumble = false
+shader_parameter/tumble_speed = 0.05
+shader_parameter/drift = 0.0
+shader_parameter/variety = 0.0
+shader_parameter/tone_mid = Vector3(0.4475, 0.4275, 0.6425)
+shader_parameter/tone_low = Vector3(0.56, 0.555, 0.75)
+shader_parameter/tone_sun = Vector3(0.7, 0.66, 0.815)
+shader_parameter/hero_mid = Vector3(0.0941, 0.1608, 0.3725)
+shader_parameter/hero_low = Vector3(0.1412, 0.2235, 0.498)
+shader_parameter/hero_sun = Vector3(0.9098, 0.9333, 1)
+
+[sub_resource type="Environment" id="Environment_2"]
+background_mode = 1
+background_color = Color(0.035, 0.03, 0.07, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.729, 0.761, 0.871, 1)
+ambient_light_energy = 0.5
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="SphereMesh" id="SphereMesh_3"]
+radius = 0.8
+height = 1.6
+radial_segments = 12
+rings = 8
+
+[node name="SpaceRockDemo" type="Node3D"]
+
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_2")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.991228, 0.132164, 0, -0.132164, 0.991228, 0, 0.4, 3)
+current = true
+fov = 50
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.819152, 0.439385, -0.368688, 0, 0.642788, 0.766044, 0.573576, -0.627507, 0.526541, 0, 0, 0)
+light_energy = 1.2
+shadow_enabled = false
+
+[node name="Preview" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.984808, -0.173648, 0, 0.163176, 0.925417, -0.34202, 0.059391, 0.336824, 0.939693, 0, 0, 0)
+mesh = SubResource("SphereMesh_3")
+material_override = SubResource("ShaderMaterial_1")
+cast_shadow = 0

@@ -1,0 +1,79 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://addons/dreamers_shaders/environment/water/waterfall_mist/waterfall_mist.gdshader" id="1_r"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_1"]
+frequency = 0.012
+fractal_octaves = 4
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_2"]
+width = 256
+height = 256
+seamless = true
+noise = SubResource("FastNoiseLite_1")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3"]
+render_priority = 0
+shader = ExtResource("1_r")
+shader_parameter/mist_color = Color(0.95, 0.98, 1, 1)
+shader_parameter/mist_shadow_color = Color(3.0494292, 2.3609653, 2.5179834, 1)
+shader_parameter/density = 0.826000039235
+shader_parameter/brightness = 1.7170000578075
+shader_parameter/sky_phase_weights = Vector4(0, 1, 0, 0)
+shader_parameter/sky_horizon_color = Color(0.85, 0.93, 1, 1)
+shader_parameter/sky_top_color = Color(0.32, 0.62, 0.92, 1)
+shader_parameter/sky_night_strength = 0.0
+shader_parameter/mist_dawn = Color(0.98, 0.88, 0.85, 1)
+shader_parameter/mist_noon = Color(0.95, 0.98, 1, 1)
+shader_parameter/mist_dusk = Color(0.95, 0.78, 0.82, 1)
+shader_parameter/mist_night = Color(0.42, 0.55, 0.78, 1)
+shader_parameter/noise_tiling_a = Vector2(0.6, 0.6)
+shader_parameter/noise_tiling_b = Vector2(1.4, 1.4)
+shader_parameter/noise_speed_a = Vector2(0.08, 0.04)
+shader_parameter/noise_speed_b = Vector2(-0.06, 0.09)
+shader_parameter/noise_contrast = 2.6130001003675
+shader_parameter/height_curve_strength = 1.0
+shader_parameter/density_peak = 1.0
+shader_parameter/profile_softness = 0.60000002384186
+shader_parameter/soft_fade_distance = 0.0
+shader_parameter/fade_start_distance = 50.0
+shader_parameter/fade_end_distance = 251.1650114553375
+shader_parameter/self_glow = 0.6850000325375
+shader_parameter/noise_texture = SubResource("NoiseTexture2D_2")
+
+[sub_resource type="Environment" id="Environment_4"]
+background_mode = 1
+background_color = Color(0.118, 0.118, 0.18, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.729, 0.761, 0.871, 1)
+ambient_light_energy = 0.5
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="SphereMesh" id="SphereMesh_5"]
+radius = 1
+height = 2
+radial_segments = 64
+rings = 32
+
+[node name="WaterfallMistDemo" type="Node3D"]
+
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_4")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.991228, 0.132164, 0, -0.132164, 0.991228, 0, 0.4, 3)
+current = true
+fov = 50
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.819152, 0.439385, -0.368688, 0, 0.642788, 0.766044, 0.573576, -0.627507, 0.526541, 0, 0, 0)
+light_energy = 1.2
+shadow_enabled = false
+
+[node name="Preview" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("SphereMesh_5")
+material_override = SubResource("ShaderMaterial_3")
+cast_shadow = 0

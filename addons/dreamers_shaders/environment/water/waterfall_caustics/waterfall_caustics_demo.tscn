@@ -1,0 +1,81 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://addons/dreamers_shaders/environment/water/waterfall_caustics/waterfall_caustics.gdshader" id="1_r"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_1"]
+frequency = 0.012
+fractal_octaves = 4
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_2"]
+width = 256
+height = 256
+seamless = true
+noise = SubResource("FastNoiseLite_1")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3"]
+render_priority = 0
+shader = ExtResource("1_r")
+shader_parameter/sky_phase_weights = Vector4(0, 1, 0, 0)
+shader_parameter/sky_night_strength = 0.0
+shader_parameter/sky_horizon_color = Color(0.8679878, 0.67007655, 0.9083717, 1)
+shader_parameter/sky_top_color = Color(0.8720852, 0.79376507, 0.94140035, 1)
+shader_parameter/caustics_color = Color(1, 1, 1, 1)
+shader_parameter/base_color = Color(0.9361286, 0.6730138, 0.82136226, 1)
+shader_parameter/brightness = 1.9930000709175
+shader_parameter/sky_tint_strength = 1.0
+shader_parameter/base_dawn = Color(0.85, 0.72, 0.78, 1)
+shader_parameter/base_noon = Color(0.62, 0.88, 0.98, 1)
+shader_parameter/base_dusk = Color(0.78, 0.55, 0.72, 1)
+shader_parameter/base_night = Color(0.18, 0.28, 0.55, 1)
+shader_parameter/impact_uv = Vector2(0.5, 0.5)
+shader_parameter/max_radius = 0.81800003559512
+shader_parameter/expansion_speed = 0.55
+shader_parameter/edge_falloff = 3.778000155705
+shader_parameter/rings_density = 14.0
+shader_parameter/rings_sharpness = 3.5
+shader_parameter/rings_quantize = 0.4
+shader_parameter/voronoi_scale = 9.0
+shader_parameter/voronoi_smoothness = 0.5
+shader_parameter/voronoi_strength = 0.85
+shader_parameter/voronoi_rotation_speed = 0.4
+shader_parameter/secondary_tiling = Vector2(4, 4)
+shader_parameter/secondary_strength = 1.7850000847875
+shader_parameter/secondary_speed = Vector2(0.2, 0.3)
+shader_parameter/fade_distance = 3.14000014915
+shader_parameter/movement_texture = SubResource("NoiseTexture2D_2")
+
+[sub_resource type="Environment" id="Environment_4"]
+background_mode = 1
+background_color = Color(0.118, 0.118, 0.18, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.729, 0.761, 0.871, 1)
+ambient_light_energy = 0.5
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_5"]
+size = Vector2(3, 3)
+subdivide_width = 32
+subdivide_depth = 32
+
+[node name="WaterfallCausticsDemo" type="Node3D"]
+
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_4")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.737154, 0.675725, 0, -0.675725, 0.737154, 0, 2.2, 2.4)
+current = true
+fov = 50
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.819152, 0.439385, -0.368688, 0, 0.642788, 0.766044, 0.573576, -0.627507, 0.526541, 0, 0, 0)
+light_energy = 1.2
+shadow_enabled = false
+
+[node name="Preview" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("PlaneMesh_5")
+material_override = SubResource("ShaderMaterial_3")
+cast_shadow = 0

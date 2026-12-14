@@ -1,0 +1,83 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://addons/dreamers_shaders/environment/sky/clouds_borders/clouds_borders.gdshader" id="1_r"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1"]
+render_priority = 0
+shader = ExtResource("1_r")
+shader_parameter/noise_scale = 0.00200000009499
+shader_parameter/inflation_amount = 0.15
+shader_parameter/puffiness = 2.370000112575
+shader_parameter/wind_direction = Vector3(1.72, 0.375, 0.35)
+shader_parameter/wind_speed = 0.05
+shader_parameter/shape_evolution_speed = 0.02
+shader_parameter/wave_amplitude = 0.0090000004275
+shader_parameter/wave_scale = 0.0010000000475
+shader_parameter/wave_speed = 0.3430000162925
+shader_parameter/wave_direction = Vector2(1, 0.6)
+shader_parameter/breathing_amount = 0.0
+shader_parameter/breathing_speed = 0.0
+shader_parameter/coverage = 1.0
+shader_parameter/edge_softness = 0.60000002384186
+shader_parameter/softness = 1.0
+shader_parameter/density_contrast = 8.0
+shader_parameter/detail_strength = 2.0
+shader_parameter/light_color = Color(1, 0.985, 0.945, 1)
+shader_parameter/mid_color = Color(0.86, 0.9, 0.985, 1)
+shader_parameter/shadow_color = Color(0.62, 0.66, 0.86, 1)
+shader_parameter/shadow_threshold = 0.0
+shader_parameter/light_threshold = 0.2450000116375
+shader_parameter/band_smoothness = 0.34999999403954
+shader_parameter/sky_tint_amount = 0.3370000160075
+shader_parameter/light_wrap = 0.2870000136325
+shader_parameter/vertical_gradient = 1.0
+shader_parameter/silver_lining_power = 3.86000013585
+shader_parameter/silver_lining_strength = 0.0
+shader_parameter/rim_threshold = 0.0
+shader_parameter/rim_power = 0.82800001558
+shader_parameter/rim_strength = 0.1050000049875
+shader_parameter/moon_tint = Color(0.46, 0.56, 0.86, 1)
+shader_parameter/night_darkening = 0.30000001425
+shader_parameter/fade_near = 0.0
+shader_parameter/fade_near_range = 0.1
+shader_parameter/fade_far_start = 900.0
+shader_parameter/fade_far_end = 2600.0
+shader_parameter/global_alpha = 1.0
+shader_parameter/proximity_fade_distance = 0.0
+
+[sub_resource type="Environment" id="Environment_2"]
+background_mode = 1
+background_color = Color(0.45, 0.62, 0.9, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.729, 0.761, 0.871, 1)
+ambient_light_energy = 0.5
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="SphereMesh" id="SphereMesh_3"]
+radius = 0.9
+height = 1.8
+radial_segments = 96
+rings = 48
+
+[node name="CloudsBordersDemo" type="Node3D"]
+
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_2")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.991228, 0.132164, 0, -0.132164, 0.991228, 0, 0.4, 3)
+current = true
+fov = 50
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.819152, 0.439385, -0.368688, 0, 0.642788, 0.766044, 0.573576, -0.627507, 0.526541, 0, 0, 0)
+light_energy = 1.2
+shadow_enabled = false
+
+[node name="Preview" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("SphereMesh_3")
+material_override = SubResource("ShaderMaterial_1")
+cast_shadow = 0

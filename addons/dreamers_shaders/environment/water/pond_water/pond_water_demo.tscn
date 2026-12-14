@@ -1,0 +1,177 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://addons/dreamers_shaders/environment/water/pond_water/pond_water.gdshader" id="1_r"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_1"]
+frequency = 0.012
+fractal_octaves = 4
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_2"]
+width = 256
+height = 256
+seamless = true
+noise = SubResource("FastNoiseLite_1")
+as_normal_map = true
+bump_strength = 6
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_3"]
+frequency = 0.012
+fractal_octaves = 4
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_4"]
+width = 256
+height = 256
+seamless = true
+noise = SubResource("FastNoiseLite_3")
+
+[sub_resource type="Gradient" id="Gradient_5"]
+colors = PackedColorArray(0, 0, 0, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_6"]
+gradient = SubResource("Gradient_5")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7"]
+render_priority = 0
+shader = ExtResource("1_r")
+shader_parameter/splash_count = 0
+shader_parameter/splash_a = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/splash_b = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/foam_light = Color(0.82, 0.96, 1, 1)
+shader_parameter/foam_amount = 1.0
+shader_parameter/foam_radius = 2.4
+shader_parameter/foam_speed = 2.8
+shader_parameter/foam_life = 2.3
+shader_parameter/foam_cells = 3.2
+shader_parameter/foam_line = 0.09
+shader_parameter/foam_night = Color(0.55, 0.95, 1, 1)
+shader_parameter/foam_night_b = Color(0.85, 0.65, 1, 1)
+shader_parameter/foam_gold = 0.55
+shader_parameter/foam_glow = 1.4
+shader_parameter/absorption_color = Color(1.4934616, 0.6431604, 0.8625646, 1)
+shader_parameter/shallow_color = Color(0.95249027, 0.7666934, 0.8774505, 1)
+shader_parameter/deep_color = Color(0.7493699, 0.78798145, 0.9762674, 1)
+shader_parameter/depth_distance = 14.74000070015
+shader_parameter/beers_law = 1.8950000900125
+shader_parameter/sky_reactivity = 0.074000003515
+shader_parameter/night_darken = 0.314000014915
+shader_parameter/hotspring_tint = Color(0.97244114, 0.889517, 0.8588181, 1)
+shader_parameter/warmth = 0.238000011305
+shader_parameter/ethereal_glow = 0.2950000140125
+shader_parameter/shore_alpha = 1.0
+shader_parameter/body_alpha = 1.0
+shader_parameter/fresnel_radius = 0.62000002945
+shader_parameter/fresnel_color = Color(0.2418555, 0.29292068, 0.580432, 1)
+shader_parameter/fresnel_tint = 0.06000000285
+shader_parameter/reflection_strength = 0.06000000285
+shader_parameter/roughness = 0.3010000142975
+shader_parameter/specular = 0.0830000039425
+shader_parameter/specular_sharpness = 137.654006158565
+shader_parameter/specular_strength = 0.7570000359575
+shader_parameter/normal_map_scale = Vector2(0.25, 0.25)
+shader_parameter/scale_offset = 0.5
+shader_parameter/scroll_speed = 0.06
+shader_parameter/scroll_offset = Vector2(0.1, -0.3)
+shader_parameter/flow_dir = Vector2(1.185, 0.6)
+shader_parameter/normal_map_strength = 0.0
+shader_parameter/refraction_strength = 0.0250000011875
+shader_parameter/edge_color = Color(1, 1, 1, 1)
+shader_parameter/edge_thickness = 0.690000032775
+shader_parameter/edge_speed = 0.550000026125
+shader_parameter/edge_noise_scale = Vector2(0.4, 0.4)
+shader_parameter/edge_strength = 2.0
+shader_parameter/ripple_count = 0
+shader_parameter/ripple_a = [Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]
+shader_parameter/ripple_b = [Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]
+shader_parameter/foam_color = Color(1, 1, 1, 1)
+shader_parameter/wave_frequency = 4.05200016872
+shader_parameter/ring_band = 1.2010000537876202
+shader_parameter/ring_softness = 0.5630000267425
+shader_parameter/distortion_strength = 0.818000038855
+shader_parameter/breakup_strength = 0.4250000201875
+shader_parameter/foam_threshold = 0.7250000344375
+shader_parameter/sim_wave_height = 0.105
+shader_parameter/sim_normal_strength = 2.6999999999999997
+shader_parameter/sim_foam = 0.8
+shader_parameter/sim_wake_foam = 0.9
+shader_parameter/moon_glint = 0.8
+shader_parameter/anime_splash = 1.0
+shader_parameter/night_glow_touch = 1.2
+shader_parameter/noise_scale = 0.46300002036256
+shader_parameter/noise_speed = 0.2910000138225
+shader_parameter/displacement_strength = 0.2990000142025
+shader_parameter/displacement_scale = 1.02700004715256
+shader_parameter/displacement_speed = 0.0
+shader_parameter/caustics_color = Color(1.8247963, 1.8247963, 1.8247963, 1)
+shader_parameter/caustic_size = 0.34200001461506
+shader_parameter/caustic_range = 27.53200126027
+shader_parameter/caustic_speed = 0.090000004275
+shader_parameter/caustic_strength = 1.0
+shader_parameter/caustic_softness = 2.5
+shader_parameter/surface_caustic_strength = 1.0
+shader_parameter/surface_caustic_scale = 0.09300000278756
+shader_parameter/surface_caustic_speed = 0.07
+shader_parameter/surface_caustic_fresnel = 1.0
+shader_parameter/irid_a = Color(0.95, 0.78, 0.95, 1)
+shader_parameter/irid_b = Color(0.75, 0.85, 1, 1)
+shader_parameter/irid_c = Color(0.95, 0.95, 0.82, 1)
+shader_parameter/irid_strength = 0.0150000007125
+shader_parameter/irid_speed = 0.02
+shader_parameter/ssr_enabled = false
+shader_parameter/ssr_mix_strength = 0.65
+shader_parameter/ssr_travel = 60.0
+shader_parameter/ssr_resolution_near = 1.0
+shader_parameter/ssr_resolution_far = 5.0
+shader_parameter/ssr_tolerance = 1.0
+shader_parameter/normal_map = SubResource("NoiseTexture2D_2")
+shader_parameter/edge_noise = SubResource("NoiseTexture2D_4")
+shader_parameter/edge_ramp = SubResource("GradientTexture1D_6")
+shader_parameter/noise_tex = SubResource("NoiseTexture2D_4")
+shader_parameter/caustics_tex = SubResource("NoiseTexture2D_4")
+
+[sub_resource type="Environment" id="Environment_8"]
+background_mode = 1
+background_color = Color(0.118, 0.118, 0.18, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.729, 0.761, 0.871, 1)
+ambient_light_energy = 0.5
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_9"]
+albedo_color = Color(0.55, 0.5, 0.42, 1)
+roughness = 0.9
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_10"]
+size = Vector2(10, 10)
+material = SubResource("StandardMaterial3D_9")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_11"]
+size = Vector2(5, 5)
+subdivide_width = 16
+subdivide_depth = 16
+
+[node name="PondWaterDemo" type="Node3D"]
+
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_8")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.871576, 0.490261, 0, -0.490261, 0.871576, 0, 1.8, 3.2)
+current = true
+fov = 50
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.819152, 0.439385, -0.368688, 0, 0.642788, 0.766044, 0.573576, -0.627507, 0.526541, 0, 0, 0)
+light_energy = 1.2
+shadow_enabled = false
+
+[node name="Floor" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.6, 0)
+mesh = SubResource("PlaneMesh_10")
+
+[node name="Preview" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("PlaneMesh_11")
+material_override = SubResource("ShaderMaterial_7")
+cast_shadow = 0

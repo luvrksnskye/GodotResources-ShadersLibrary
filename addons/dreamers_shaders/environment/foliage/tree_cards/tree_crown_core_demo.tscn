@@ -1,0 +1,102 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://addons/dreamers_shaders/environment/foliage/tree_cards/tree_crown_core.gdshader" id="1_r"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_1"]
+frequency = 0.012
+fractal_octaves = 4
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_2"]
+width = 256
+height = 256
+seamless = true
+noise = SubResource("FastNoiseLite_1")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3"]
+render_priority = 0
+shader = ExtResource("1_r")
+shader_parameter/alpha_cut = 0.62000002945
+shader_parameter/billboard = 1.0
+shader_parameter/card_roll = 1.0
+shader_parameter/card_scale = 1.0
+shader_parameter/card_size_norm = 12.0
+shader_parameter/distance_grow = 0.5
+shader_parameter/distance_grow_start = 25.0
+shader_parameter/distance_grow_range = 150.0
+shader_parameter/far_keep = 0.3
+shader_parameter/edge_fade_start = 0.1
+shader_parameter/edge_fade_end = 0.32
+shader_parameter/leaf_light = Color(0.98, 0.66, 0.66, 1)
+shader_parameter/leaf_dark = Color(0.66, 0.32, 0.44, 1)
+shader_parameter/crown_height = 35.0
+shader_parameter/crown_radius = 23.0
+shader_parameter/height_gradient = 0.45
+shader_parameter/card_variation = 0.1670000079325
+shader_parameter/inner_shade = 0.6
+shader_parameter/depth_darken = 0.35
+shader_parameter/core_pattern = 0.55
+shader_parameter/core_pattern_scale = 0.26
+shader_parameter/core_edge = 0.5
+shader_parameter/receive_shadow = 0.45
+shader_parameter/terminator_position = 0.48
+shader_parameter/terminator_softness = 0.24
+shader_parameter/shade_color = Color(0.78, 0.5, 0.8, 1)
+shader_parameter/shade_lift = 0.12
+shader_parameter/transmit_color = Color(1, 0.82, 0.74, 1)
+shader_parameter/transmit_strength = 0.5
+shader_parameter/transmit_power = 3.0
+shader_parameter/sky_response = 0.8
+shader_parameter/sky_ambient = 0.25
+shader_parameter/night_darken = 0.35
+shader_parameter/golden_bathe = 0.3
+shader_parameter/golden_backlight = 0.5
+shader_parameter/rim = 0.3
+shader_parameter/moon_rim_color = Color(0.62, 0.86, 1, 1)
+shader_parameter/moon_rim = 0.2
+shader_parameter/wind_direction = Vector2(1, 0.35)
+shader_parameter/wind_strength = 0.6
+shader_parameter/wind_speed = 0.4
+shader_parameter/wind_scale = 0.03
+shader_parameter/use_wind_texture = true
+shader_parameter/wind_lean = 0.35
+shader_parameter/flutter = 0.15
+shader_parameter/flutter_speed = 3.2
+shader_parameter/leaf_mask = SubResource("NoiseTexture2D_2")
+shader_parameter/wind_noise = SubResource("NoiseTexture2D_2")
+
+[sub_resource type="Environment" id="Environment_4"]
+background_mode = 1
+background_color = Color(0.118, 0.118, 0.18, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.729, 0.761, 0.871, 1)
+ambient_light_energy = 0.5
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="SphereMesh" id="SphereMesh_5"]
+radius = 0.8
+height = 1.6
+radial_segments = 64
+rings = 32
+
+[node name="TreeCrownCoreDemo" type="Node3D"]
+
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_4")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.991228, 0.132164, 0, -0.132164, 0.991228, 0, 0.4, 3)
+current = true
+fov = 50
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.819152, 0.439385, -0.368688, 0, 0.642788, 0.766044, 0.573576, -0.627507, 0.526541, 0, 0, 0)
+light_energy = 1.2
+shadow_enabled = false
+
+[node name="Preview" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("SphereMesh_5")
+material_override = SubResource("ShaderMaterial_3")
+cast_shadow = 0

@@ -1,0 +1,50 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://addons/dreamers_shaders/environment/space/space_sky_npr/space_sky_npr.gdshader" id="1_r"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1"]
+render_priority = 0
+shader = ExtResource("1_r")
+shader_parameter/deep = Color(0.008, 0.014, 0.045, 1)
+shader_parameter/mid = Color(0.03, 0.055, 0.15, 1)
+shader_parameter/zone = Color(0.1, 0.15, 0.34, 1)
+shader_parameter/zone_gold = Color(1, 0.7, 0.32, 1)
+shader_parameter/zone_dir = Vector3(-0.75, 0.12, -0.65)
+shader_parameter/zone_size = 1.6
+shader_parameter/zone_gold_amount = 0.12
+shader_parameter/steps = 5.0
+shader_parameter/galaxy_normal = Vector3(0.35, 0.85, 0.4)
+shader_parameter/galaxy_width = 0.22
+shader_parameter/galaxy_inner = Color(0.95, 0.8, 0.6, 1)
+shader_parameter/galaxy_outer = Color(0.25, 0.4, 0.85, 1)
+shader_parameter/galaxy_amount = 0.35
+shader_parameter/star_cool = Color(0.75, 0.85, 1, 1)
+shader_parameter/star_warm = Color(1, 0.85, 0.55, 1)
+shader_parameter/star_amount = 1.0
+shader_parameter/twinkle = 0.45
+
+[sub_resource type="Sky" id="Sky_2"]
+sky_material = SubResource("ShaderMaterial_1")
+
+[sub_resource type="Environment" id="Environment_3"]
+background_mode = 2
+sky = SubResource("Sky_2")
+ambient_light_source = 3
+tonemap_mode = 2
+glow_enabled = true
+
+[node name="SpaceSkyNprDemo" type="Node3D"]
+
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_3")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(0.957826, -0.027398, -0.286039, 0, 0.995444, -0.095346, 0.287348, 0.091325, 0.953463, 0, 0, 0)
+current = true
+fov = 70
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.819152, 0.439385, -0.368688, 0, 0.642788, 0.766044, 0.573576, -0.627507, 0.526541, 0, 0, 0)
+light_energy = 1.2
+shadow_enabled = false

@@ -1,0 +1,22 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://gallery/gallery.gd" id="1_gallery"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_mocha"]
+font_size = 22
+font_color = Color(0.804, 0.839, 0.957, 1)
+outline_size = 6
+outline_color = Color(0.067, 0.067, 0.106, 1)
+
+[node name="Gallery" type="Node3D"]
+script = ExtResource("1_gallery")
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="Label" type="Label" parent="UI"]
+offset_left = 24.0
+offset_top = 20.0
+offset_right = 1000.0
+offset_bottom = 60.0
+text = "Gallery"
+label_settings = SubResource("LabelSettings_mocha")

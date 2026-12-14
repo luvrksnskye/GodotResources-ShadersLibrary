@@ -1,0 +1,72 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://addons/dreamers_shaders/environment/terrain/terrain_painterly_toon/terrain_painterly_toon.gdshader" id="1_r"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1"]
+render_priority = 0
+shader = ExtResource("1_r")
+shader_parameter/variation_scale = 0.35600001656074004
+shader_parameter/variation_detail = 0.830000039425
+shader_parameter/value_variation = 0.22400001064
+shader_parameter/tint_variation = 0.2950000140125
+shader_parameter/paint_warm_tint = Color(1, 0.86, 0.62, 1)
+shader_parameter/paint_cool_tint = Color(0.66, 0.74, 0.95, 1)
+shader_parameter/toon_steps = 4
+shader_parameter/toon_softness = 1.0
+shader_parameter/toon_amount = 0.6230000295925
+shader_parameter/desaturation = 0.390000018525
+shader_parameter/pastel_lift = 0.1350000064125
+shader_parameter/sky_tint_amount = 0.2800000133
+shader_parameter/night_darken = 0.4030000191425
+shader_parameter/pastel_enabled = true
+shader_parameter/pastel_amount = 1.0
+shader_parameter/pastel_saturation = 0.72
+shader_parameter/pastel_value_floor = 0.42
+shader_parameter/pastel_quantize = 0.0
+shader_parameter/grass_blend_enabled = true
+shader_parameter/grass_tint_color = Color(0.36, 0.4, 0.18, 1)
+shader_parameter/grass_tint_strength = 0.7
+shader_parameter/grass_preserve_detail = 0.6
+shader_parameter/grass_slope_min = 0.55
+shader_parameter/grass_slope_max = 0.85
+shader_parameter/grass_height_min = -1000.0
+shader_parameter/grass_height_max = 1000.0
+shader_parameter/grass_height_fade = 2.0
+shader_parameter/grass_noise_scale = 0.6
+shader_parameter/grass_noise_amount = 0.35
+
+[sub_resource type="Environment" id="Environment_2"]
+background_mode = 1
+background_color = Color(0.118, 0.118, 0.18, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.729, 0.761, 0.871, 1)
+ambient_light_energy = 0.5
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_3"]
+size = Vector2(6, 6)
+subdivide_width = 8
+subdivide_depth = 8
+
+[node name="TerrainPainterlyToonDemo" type="Node3D"]
+
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_2")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.83957, 0.543251, 0, -0.543251, 0.83957, 0, 2.2, 3.4)
+current = true
+fov = 50
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.819152, 0.439385, -0.368688, 0, 0.642788, 0.766044, 0.573576, -0.627507, 0.526541, 0, 0, 0)
+light_energy = 1.2
+shadow_enabled = false
+
+[node name="Preview" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("PlaneMesh_3")
+material_override = SubResource("ShaderMaterial_1")
+cast_shadow = 0
